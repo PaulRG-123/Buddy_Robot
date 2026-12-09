@@ -1,0 +1,4 @@
+rootProject.name = 'TARS'
+include ':app'
+include ':core'
+include ':desktop'

@@ -1,0 +1,25 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation project(':core')                                   // logique commune
+    implementation 'com.microsoft.onnxruntime:onnxruntime:1.20.0'     // ONNX Runtime PC
+    implementation 'org.openpnp:opencv:4.9.0-0'                       // OpenCV Java + natives PC
+}
+
+application {
+    // À adapter à l'endroit où est réellement ta classe (voir remarque ci-dessous)
+    mainClass = 'com.bfr.core.DetectionDemo'
+}
+
+// Quand on lance avec "gradlew :desktop:run", le dossier de travail devient la
+// racine du projet : le chemin relatif "models/yolov8n.onnx" fonctionne alors.
+run {
+    workingDir = rootProject.projectDir
+}

@@ -1,0 +1,13 @@
+plugins {
+    id 'java-library'
+}
+
+java {
+    // Java 8 : c'est la version de l'appli Android (app/build.gradle).
+    // Le code de core doit pouvoir s'exécuter des deux côtés.
+    sourceCompatibility JavaVersion.VERSION_1_8
+    targetCompatibility JavaVersion.VERSION_1_8
+}
+
+// Aucune dépendance : core est de la logique pure (Robot, Greeter, PersonTracker...),
+// elle ne connaît ni OpenCV, ni ONNX, ni le SDK Buddy.

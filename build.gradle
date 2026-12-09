@@ -1,0 +1,30 @@
+buildscript {
+    repositories { google(); mavenCentral() }
+    dependencies { classpath 'com.android.tools.build:gradle:7.0.2' }
+}
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url rootProject.file('../sdk/maven') }
+        if (System.getenv('BUDDY_MAVEN_USER') && System.getenv('BUDDY_MAVEN_PASSWORD')) {
+        maven {
+            url 'https://bluefrogrobotics.jfrog.io/artifactory/bluefrogrobotics-libs-release-local/'
+            credentials {
+                username = System.getenv('BUDDY_MAVEN_USER')
+                password = System.getenv('BUDDY_MAVEN_PASSWORD')
+            }
+        }
+        }
+    }
+    configurations.all {
+        resolutionStrategy.eachDependency { details ->
+            if (details.requested.group == 'com.bluefrogrobotics.buddy' && details.requested.name == 'BuddySDK-Utils' && details.requested.version?.endsWith('+')) {
+                details.useVersion details.requested.version.replace('+', '')
+            }
+        }
+    }
+}
+task clean(type: Delete) { delete rootProject.buildDir }
+
+
