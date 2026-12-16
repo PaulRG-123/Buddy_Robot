@@ -37,6 +37,11 @@ public class DanseActivity extends BuddyActivity {
      * Exemple : new Morceau("Mon titre", Morceau.Source.YOUTUBE, "XXXXXXXXXXX", 120, "mon titre"),
      */
     private static final Morceau[] VIDEOS_YOUTUBE = {
+            // https://www.youtube.com/watch?v=7g-WbxzopTY : tempo d'environ 160 bpm (SongBPM, à confirmer à l'oreille).
+            // Buddy danse en demi-tempo (80) : un geste tous les deux temps, plus doux pour les moteurs de la tête.
+            // Premier de la liste : c'est aussi le morceau joué quand on dit simplement « TARS, danse ».
+            new Morceau("Bumble Bee (Yoshiko x Tatsunoshin)", Morceau.Source.YOUTUBE, "7g-WbxzopTY", 80,
+                    "bumble bee", "bumblebee", "abeille"),
     };
 
     private final Handler principal = new Handler(Looper.getMainLooper());
