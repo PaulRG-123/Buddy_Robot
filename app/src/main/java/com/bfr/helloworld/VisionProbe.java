@@ -24,6 +24,10 @@ public class VisionProbe {
     private volatile boolean running = false;
     private Thread thread;
 
+    // Vrai une fois que la liste des méthodes de Detections a été écrite dans Logcat
+    private boolean methodsLogged = false;
+
+
     /** À appeler dans onSDKReady() : les services du robot doivent être prêts. */
     public void start() {
         if (running) return; // déjà lancée
@@ -69,6 +73,20 @@ public class VisionProbe {
                     int n = persons.getNumOfDetections();
                     Log.i(TAG, n + " personne(s) détectée(s) en " + elapsed + " ms");
 
+                    // Bloc de réflexion : il doit venir APRÈS la ligne ci-dessus,
+                    // sinon "persons" n'existe pas encore à cet endroit.
+                    if (!methodsLogged) {
+                        for (java.lang.reflect.Method m : persons.getClass().getMethods()) {
+                            // On ne garde que les "getXxx" : ce sont elles qui donnent les valeurs
+                            if (m.getName().startsWith("get")) {
+                                Log.i(TAG, "Detections.méthode : " + m.getName()
+                                        + " -> " + m.getReturnType().getSimpleName());
+                            }
+                        }
+                        methodsLogged = true;
+                    }
+
+
                     // Pour chaque personne : score de confiance et position
                     for (int i = 0; i < n; i++) {
                         Log.i(TAG, "  #" + i
@@ -106,4 +124,6 @@ public class VisionProbe {
             Thread.currentThread().interrupt();
         }
     }
+
+
 }

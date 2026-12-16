@@ -1,4 +1,4 @@
-rootProject.name = 'TARS'
+rootProject.name = 'TARS-B3-IA-2027'
 include ':app'
 include ':core'
 include ':desktop'

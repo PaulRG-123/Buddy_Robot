@@ -6,7 +6,7 @@ android {
     compileSdk 30
 
     defaultConfig {
-        applicationId "fr.tars.buddy"
+        applicationId "fr.tars.BA3IA2027"
         minSdk 28
         targetSdk 30
         versionCode 1
