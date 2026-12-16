@@ -11,3 +11,27 @@ java {
 
 // Aucune dépendance : core est de la logique pure (Robot, Greeter, PersonTracker...),
 // elle ne connaît ni OpenCV, ni ONNX, ni le SDK Buddy.
+
+// Sources en UTF-8 : sans cette ligne, Gradle sous Windows compile en Windows-1252
+// et déforme tous les accents des textes (« Arrête » devient « ArrÃªte »).
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+dependencies {
+    // Tests du socle et de la danse, exécutés sur PC (gradlew :core:test)
+    testImplementation 'junit:junit:4.13.2'
+}
+
+test {
+    testLogging {
+        events 'passed', 'failed'
+        exceptionFormat 'full'
+    }
+}
+
+// Démo du socle sans robot : gradlew :core:demoSocle
+tasks.register('demoSocle', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.bfr.core.socle.DemoSocle'
+}

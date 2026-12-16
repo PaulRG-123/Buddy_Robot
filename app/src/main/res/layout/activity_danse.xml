@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fond transparent : le visage de Buddy reste visible. Écran 1280 x 800 paysage ;
+     rien dans les coins hauts (boutons Menu / Fermer de BuddyCore). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/view_face"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent">
+
+    <!-- Lecteur YouTube officiel : visible pendant la lecture (exigence YouTube), caché sinon -->
+    <WebView
+        android:id="@+id/videoYoutube"
+        android:layout_width="480dp"
+        android:layout_height="270dp"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/etatDanse"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="32dp"
+        android:background="#99000000"
+        android:padding="12dp"
+        android:text="Démarrage des services Buddy…"
+        android:textColor="#FFFFFF"
+        android:textSize="22sp" />
+
+    <Button
+        android:id="@+id/boutonDanser"
+        android:layout_width="160dp"
+        android:layout_height="72dp"
+        android:layout_gravity="bottom|start"
+        android:layout_margin="24dp"
+        android:text="Danser"
+        android:textSize="20sp" />
+
+    <Button
+        android:id="@+id/boutonStop"
+        android:layout_width="160dp"
+        android:layout_height="72dp"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="24dp"
+        android:backgroundTint="#D32F2F"
+        android:text="STOP"
+        android:textColor="#FFFFFF"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+</FrameLayout>

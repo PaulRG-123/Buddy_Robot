@@ -11,8 +11,13 @@
     <uses-permission android:name="com.bfr.buddy.resource.FACE" />
     <uses-permission android:name="com.bfr.buddy.resource.GUI" />
 
+    <!-- TARS Danse : lecteur YouTube (Internet) et musiques de danse BuddyOS (stockage) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+
 
     <application
+        android:requestLegacyExternalStorage="true"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="SDKv2HelloWorld"
@@ -23,6 +28,19 @@
         <activity
             android:name="com.bfr.helloworld.MainActivity"
             android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- TARS Danse : seconde icône dans le menu, indépendante de MainActivity -->
+        <activity
+            android:name="com.bfr.helloworld.danse.DanseActivity"
+            android:exported="true"
+            android:label="TARS Danse"
+            android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
